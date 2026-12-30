@@ -140,6 +140,7 @@ def gradient_descent(X,Y,epochs ,alpha):
 
 def test_neural_network():
     test_X = load_test(test)
+    test_X = (test_X - train_mean.values) / train_std.values
     A2,_ = forward_prop(test_X.T.values,W1, b1, W2, b2) #we dont need cache here,just unpack accordingly
     accuracy = get_predictions(A2)
     save_output(out, get_predictions(A2))
@@ -155,13 +156,14 @@ def test_neural_network_2():
     print(f"Test Accuracy: {get_accuracy(preds, Y_test.values.T):.4f}")
     print(f"Avg confidence ------> {np.mean(A2):.4f}")
     print(f"Min prob: {A2.min():.4f}, Max prob: {A2.max():.4f}")
-    save_output(out, preds)
     for i in range( A2.shape[1]):  #
         print(f"Sample {i+1}: Probability={A2[0,i]:.4f}, Predicted={preds[0,i]}, Actual={Y_test.values[i,0]}")
 
 X_train, Y_train, X_test, Y_test = load_file_split()
-X_train = (X_train - X_train.mean()) / X_train.std()
-X_test  = (X_test - X_test.mean()) / X_test.std()
+train_mean = X_train.mean()
+train_std = X_train.std()
+X_train = (X_train - train_mean) / train_std
+X_test  = (X_test - train_mean) / train_std
 
 W1, b1, W2, b2 = gradient_descent(X_train.T.values, Y_train.values.T, 2000, 0.1)
 

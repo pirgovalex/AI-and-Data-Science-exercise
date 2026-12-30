@@ -52,5 +52,5 @@ def main():
     print("Prompt tokens:", response['usage']['prompt_tokens'])
     print((response['choices'][0]['message']['content']).strip())
 
-    if name == "__main__":
-        main()
+if __name__ == "__main__":
+    main()
